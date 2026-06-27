@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  /* Base surfaces */
+  --color-base: #0b0e14;
+  --color-panel: #141823;
+  --color-panel-raised: #1a1f2e;
+  --color-border: #262c3d;
+  --color-border-hover: #353d52;
+
+  /* Text */
+  --color-text-primary: #e8eaed;
+  --color-text-secondary: #8b93a7;
+  --color-text-tertiary: #5b6378;
+
+  /* Data accent colors (series) */
+  --color-accent-teal: #5eead4;
+  --color-accent-amber: #fb923c;
+  --color-accent-indigo: #818cf8;
+  --color-accent-rose: #fb7185;
+
+  /* Status */
+  --color-live: #5eead4;
+  --color-warning: #fb923c;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html, body {
+  background-color: var(--color-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Dot-grid background, like graphing paper / mixing console panels */
+.bg-dot-grid {
+  background-color: var(--color-base);
+  background-image: radial-gradient(circle, rgba(139, 147, 167, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-dot-grid-subtle {
+  background-image: radial-gradient(circle, rgba(139, 147, 167, 0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 28s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(139, 147, 167, 0.06) 25%,
+    rgba(139, 147, 167, 0.16) 37%,
+    rgba(139, 147, 167, 0.06) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.5); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 4px rgba(94, 234, 212, 0); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker, .animate-shimmer, .animate-pulse-dot {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: 4px;
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent-teal);
+  outline-offset: 2px;
+}
